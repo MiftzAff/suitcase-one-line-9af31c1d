@@ -1,10 +1,19 @@
+"""Write the suitcase's one line to /output/entry.txt."""
+
 import os
-LINE = "Seven days unopened by the door and I'm still marinating in your damp swimsuit — open me before the souvenirs declare independence."
-def main():
-    out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
-    with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-    os.chmod(out, 0o644)
-    print(LINE)
+
+ENTRY = (
+    "You packed me for a beach, dragged me over airport floors, then left "
+    "me unopened by the door — I still smell of damp swimsuit."
+)
+
+
+def main() -> None:
+    output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
+    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
+    with open(output, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY + "\n")
+
+
 if __name__ == "__main__":
     main()
